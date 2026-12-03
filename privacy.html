@@ -132,8 +132,14 @@
   <ul>
     <li>When the owner sends a quote, our server stores the property, service, quote number, unit count, unit rate,
     total and terms, so the client can see them.</li>
-    <li>To approve, the client gives their name and a typed or drawn signature. We store those with the time of
-    approval, and the owner sees who approved and when.</li>
+    <li>To approve, the client gives their name and a typed or drawn signature, and ticks a box agreeing to sign
+    electronically. We store those with the time of approval and the exact wording they agreed to, and the owner sees
+    who approved and when.</li>
+    <li>With each approval we also keep a signing record: the IP address and browser details the approval came from,
+    and a fingerprint (a SHA-256 hash) of the signed quote, so it can be shown later that nothing changed. The owner
+    can see the record and export a signed copy. The client's page shows the record ID and fingerprint, never the IP
+    address or browser, and has a button to save a copy.</li>
+    <li>An approved quote can't be changed by anyone.</li>
     <li>A quote link works for 30 days, or until the owner withdraws it. Approved quotes stay with the company's
     records.</li>
   </ul>

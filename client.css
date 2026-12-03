@@ -110,6 +110,28 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); out
 .state { padding: 48px 0; }
 .state img { width: 72px; height: 72px; }
 
+/* Consent and the signing record */
+label.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; cursor: pointer; }
+label.consent input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+.record .facts { display: grid; gap: 8px; margin: 12px 0 14px; }
+.record .facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+.record dt { color: var(--secondary); font-size: 15px; }
+.record dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
+.small { font-size: 14px; margin-top: 8px; }
+.saved-hint { font-weight: 700; color: var(--success); }
+
+/* Saving a copy: the quote, signature and record on paper; no buttons or footer. */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  header.band { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+  .card.dark { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+  .card.dark .muted, .figures dt, .total dt { color: var(--secondary); }
+  .total { border-top-color: var(--rule); }
+  .no-print, footer, .saved-hint { display: none !important; }
+  section { break-inside: avoid; }
+}
+
 footer { border-top: 1px solid var(--rule); color: var(--secondary); font-size: 14px; padding: 18px 0 36px; }
 footer a { color: var(--success); text-underline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

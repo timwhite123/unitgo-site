@@ -284,6 +284,10 @@
     const drawButton = el("button", { type: "button", "aria-pressed": "false", text: "Draw" });
     const message = el("p", { class: "message", role: "alert", hidden: true });
     const submit = el("button", { class: "primary", type: "submit", text: "Approve quote", disabled: true });
+    // The server's wording, so what the client agrees to is exactly what gets stored with the approval.
+    const consentText = q.consent || "I agree to sign this quote electronically, and that my typed or drawn signature "
+      + "has the same effect as signing on paper. I accept this quote and its terms.";
+    const consent = el("input", { type: "checkbox", id: "consent" });
 
     function setMode(next) {
       mode = next;
@@ -298,11 +302,12 @@
       typedPreview.firstChild.textContent = name.value.trim() || "Your name";
       typedPreview.firstChild.style.color = name.value.trim() ? "" : "#4F605F";
       const signed = mode === "typed" ? name.value.trim().length > 0 : drawn.length > 2;
-      submit.disabled = !(name.value.trim() && signed);
+      submit.disabled = !(name.value.trim() && signed && consent.checked);
     }
     typeButton.addEventListener("click", () => setMode("typed"));
     drawButton.addEventListener("click", () => setMode("drawn"));
     name.addEventListener("input", update);
+    consent.addEventListener("change", update);
 
     const form = el("form", { novalidate: true },
       el("label", { class: "field", for: "name" }, "Your name", name),
@@ -310,7 +315,7 @@
         el("b", { text: "Signature" }),
         el("div", { class: "segmented", role: "group", "aria-label": "Signature" }, typeButton, drawButton)),
       typedPreview, pad.node, el("div", {}, clear),
-      el("p", { class: "muted", text: `By approving, you accept this quote and its terms from ${q.company}.` }),
+      el("label", { class: "consent", for: "consent" }, consent, el("span", { text: consentText })),
       message, submit);
 
     form.addEventListener("submit", async (event) => {
@@ -322,10 +327,12 @@
       try {
         const result = await ask({ kind: "quote", approve: {
           name: name.value, signature_kind: mode, signature: mode === "typed" ? name.value : drawn,
+          consent: consent.checked,
         } });
         if (result.problem === "invalidName") throw new Error("Enter your name.");
+        if (result.problem === "noConsent") throw new Error("Tick the box to agree to sign electronically.");
         if (result.problem === "invalidSignature") throw new Error(mode === "drawn" ? "Sign in the box, or switch to Type." : "Type your name to sign.");
-        renderQuote(result);
+        renderQuote(result, { justSigned: true });
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (error) {
         message.textContent = error instanceof Error && error.message.endsWith(".") ? error.message
@@ -339,7 +346,28 @@
     return form;
   }
 
-  function renderQuote(q) {
+  const fullTime = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "long" });
+
+  // What a signed quote shows under the signature: enough to match it to the company's record later.
+  function signingRecord(q, justSigned) {
+    const rows = [
+      ["Approved", q.approved_at ? fullTime.format(new Date(q.approved_at)) : ""],
+      ["Record ID", q.record_id || ""],
+      ["Fingerprint", q.fingerprint ? q.fingerprint.match(/.{1,8}/g).join(" ") : ""],
+    ].filter(([, value]) => value);
+    return el("section", { class: "card record" },
+      el("h2", { text: "Signing record" }),
+      q.consent ? el("p", { class: "muted", text: `Agreed: “${q.consent}”` }) : null,
+      rows.length ? el("dl", { class: "facts" }, rows.map(([term, value]) =>
+        el("div", {}, el("dt", { text: term }), el("dd", { class: term === "Fingerprint" ? "mono" : null, text: value })))) : null,
+      el("p", { class: justSigned ? "saved-hint" : "muted no-print",
+        text: justSigned ? "Approved. Save a copy for your records." : "Save a copy for your records." }),
+      el("button", { class: "primary no-print", type: "button", text: "Save a copy", onclick: () => window.print() }),
+      el("p", { class: "muted no-print small",
+        text: "Opens your print options. Choose Save as PDF, or Save to Files on iPhone." }));
+  }
+
+  function renderQuote(q, options = {}) {
     if (q.status === "expired") {
       stateScreen("This quote has expired", `Ask ${q.company} for a new one.`);
       setCompany(q.company);
@@ -371,6 +399,7 @@
     if (q.status === "open") {
       parts.push(el("section", { class: "card" }, el("h2", { text: "Approve this quote" }), approvalForm(q)));
     }
+    if (q.status === "approved") parts.push(signingRecord(q, options.justSigned === true));
     show(...parts);
   }
 
