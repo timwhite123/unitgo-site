@@ -63,7 +63,8 @@
       <li>We don't sell your data, show ads, or track you across apps and websites.</li>
       <li>There's no analytics or advertising code in the app.</li>
       <li>Photos have their location and device details removed on your phone before they're uploaded.</li>
-      <li>Rates, quote numbers and scanned quotes stay on the owner's phone.</li>
+      <li>Rates, quote numbers and scanned quotes stay on the owner's phone, unless the owner sends a quote to a
+      client.</li>
       <li>You can delete your account in the app at any time.</li>
     </ul>
   </div>
@@ -106,9 +107,42 @@
 
   <h3>On your phone only</h3>
   <ul>
-    <li>Unit rates, quote and PO numbers, and quotes you scan or paste.</li>
+    <li>Unit rates, quote and PO numbers, and quotes you scan or paste. A quote you send to a client is the one
+    exception (see below).</li>
     <li>Your app settings and the data shown in widgets and on the Lock Screen.</li>
-    <li>Client reports (PDF and spreadsheet). They're made on your phone and leave it only when you share them.</li>
+    <li>Client reports (PDF and spreadsheet). They're made on your phone and leave it only when you share them.
+    A live progress link shows the same information from our server.</li>
+  </ul>
+
+  <h2>Links you share with clients</h2>
+  <p>An owner can send a client, such as a property manager, two kinds of link. Anyone who has a link can open it
+  without signing in, so share it only with the people it's for.</p>
+  <h3>Live progress link</h3>
+  <ul>
+    <li>Shows the company name, the property, the service and address, how many units are complete, units that
+    need a return visit with the reason (for example "Door locked"), the time of each unit's last visit, and notes
+    the owner approved for the client.</li>
+    <li>Never shows crew names, internal notes, rates or access details.</li>
+    <li>Shows only the photos the owner added to the client report. While the link is on, the owner's phone sends
+    our server which photos those are. Photo addresses on the page stop working after 10 minutes.</li>
+    <li>The owner can turn the link off at any time. It also stops when the job is archived, the company closes or
+    its plan ends. Turning it off deletes the photo choices from our server.</li>
+  </ul>
+  <h3>Quote link</h3>
+  <ul>
+    <li>When the owner sends a quote, our server stores the property, service, quote number, unit count, unit rate,
+    total and terms, so the client can see them.</li>
+    <li>To approve, the client gives their name and a typed or drawn signature. We store those with the time of
+    approval, and the owner sees who approved and when.</li>
+    <li>A quote link works for 30 days, or until the owner withdraws it. Approved quotes stay with the company's
+    records.</li>
+  </ul>
+  <h3>How the links work</h3>
+  <ul>
+    <li>Each link holds a random code that can't be guessed. We store it only in scrambled form.</li>
+    <li>The code sits after the "#" in the link, so this website's host never receives it. The page sends it only
+    to our server (Supabase).</li>
+    <li>The pages set no cookies and have no analytics or advertising code.</li>
   </ul>
 
   <h2>Features that run on your phone</h2>
@@ -143,8 +177,8 @@
     <li><strong>The company owner</strong> sees all of the company's jobs, visits, photos and team.</li>
     <li><strong>Crew members</strong> see the jobs they're assigned to, and the visits and photos on those
     jobs.</li>
-    <li><strong>Clients</strong> see only reports the owner shares with them. Photos are included only when the
-    owner adds them.</li>
+    <li><strong>Clients</strong> see only reports and links the owner shares with them. Photos are included only
+    when the owner adds them.</li>
   </ul>
   <p>The server enforces these rules for each company. Photos are kept in private storage. All data travels over
   encrypted connections.</p>
