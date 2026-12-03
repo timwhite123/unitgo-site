@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnitGo</title>
+<meta name="description" content="UnitGo: every door, done or due.">
+<style>
+  :root {
+    --ink: #17262D; --paper: #F7F8F3; --marigold: #FFD944; --secondary: #4F605F;
+    --rule: #DDE3E0; --card: #FFFDF5;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  header { background: var(--ink); color: var(--paper); border-bottom: 4px solid var(--marigold); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+  header .wrap { display: flex; align-items: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; }
+  .mark { width: 22px; height: 26px; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.01em; color: var(--paper); text-decoration: none; }
+  main { padding: 40px 0 64px; }
+  h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .updated { color: var(--secondary); margin: 0 0 28px; }
+  .lead { font-size: 19px; margin: 0 0 12px; }
+  h2 { font-size: 22px; margin: 40px 0 10px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+    padding: 16px 18px; margin: 18px 0;
+  }
+  .card ul { margin: 0; }
+  a { color: #1F5C45; text-underline-offset: 2px; }
+  footer { border-top: 1px solid var(--rule); color: var(--secondary); font-size: 15px; padding: 22px 0 40px; }
+  @media (max-width: 480px) { h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="mark" viewBox="0 0 22 26" aria-hidden="true">
+      <path d="M0 0 L22 5 L22 22 L18 25 L18 8 L5 5 L5 22 L0 24 Z" fill="#F7F8F3"/>
+      <path d="M9 9 L17 7 L17 25 L9 22 Z" fill="#FFD944"/>
+    </svg>
+    <a class="brand" href="./">UnitGo</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>UnitGo</h1>
+  <p class="lead">Every door, done or due. Track every unit on a multi-unit job, with your crew, from one iPhone app.</p>
+  <p><a href="privacy.html">Privacy</a> · <a href="mailto:support@unitgo.co">support@unitgo.co</a></p>
+</main>
+
+<footer>
+  <div class="wrap">UnitGo · <a href="mailto:support@unitgo.co">support@unitgo.co</a></div>
+</footer>
+</body>
+</html>
